@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dormitory.mapper.BuildingMapper">
+
+    <select id="selectBuildingPage" resultType="com.dormitory.entity.Building">
+        SELECT b.*, c.campus_name
+        FROM building b
+        LEFT JOIN campus c ON b.campus_id = c.id AND c.deleted = 0
+        WHERE b.deleted = 0
+        <if test="query.campusId != null">
+            AND b.campus_id = #{query.campusId}
+        </if>
+        <if test="query.buildingCode != null and query.buildingCode != ''">
+            AND b.building_code LIKE CONCAT('%', #{query.buildingCode}, '%')
+        </if>
+        <if test="query.buildingName != null and query.buildingName != ''">
+            AND b.building_name LIKE CONCAT('%', #{query.buildingName}, '%')
+        </if>
+        <if test="query.buildingType != null">
+            AND b.building_type = #{query.buildingType}
+        </if>
+        ORDER BY b.create_time DESC
+    </select>
+
+    <select id="selectBuildingDetail" resultType="com.dormitory.entity.Building">
+        SELECT b.*, c.campus_name, u.real_name as manager_name, u.employee_no as manager_employee_no
+        FROM building b
+        LEFT JOIN campus c ON b.campus_id = c.id AND c.deleted = 0
+        LEFT JOIN sys_user u ON b.manager_id = u.id AND u.deleted = 0
+        WHERE b.id = #{id} AND b.deleted = 0
+    </select>
+
+    <select id="selectBuildingList" resultType="com.dormitory.entity.Building">
+        SELECT b.id, b.building_code, b.building_name, b.building_type, b.floor_count, b.campus_id
+        FROM building b
+        WHERE b.deleted = 0
+        <if test="campusId != null">
+            AND b.campus_id = #{campusId}
+        </if>
+        <if test="buildingType != null">
+            AND b.building_type = #{buildingType}
+        </if>
+        ORDER BY b.building_code
+    </select>
+
+    <select id="selectBuildingForExport" resultType="com.dormitory.entity.Building">
+        SELECT b.*, c.campus_name, u.real_name as manager_name, u.employee_no as manager_employee_no
+        FROM building b
+        LEFT JOIN campus c ON b.campus_id = c.id AND c.deleted = 0
+        LEFT JOIN sys_user u ON b.manager_id = u.id AND u.deleted = 0
+        WHERE b.deleted = 0
+        <if test="ids != null and ids.size() > 0">
+            AND b.id IN
+            <foreach collection="ids" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="ids == null or ids.size() == 0">
+            <if test="query != null and query.campusId != null">
+                AND b.campus_id = #{query.campusId}
+            </if>
+        </if>
+        ORDER BY b.create_time DESC
+    </select>
+</mapper>

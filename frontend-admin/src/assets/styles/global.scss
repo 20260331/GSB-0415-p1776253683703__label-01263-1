@@ -1,0 +1,175 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #333333;
+  background-color: #F5F7FA;
+}
+
+:root {
+  --primary-color: #FF7A45;
+  --primary-hover: #FF9966;
+  --primary-active: #E86835;
+  --success-color: #52C41A;
+  --error-color: #F5222D;
+  --warning-color: #FAAD14;
+  --text-primary: #333333;
+  --text-secondary: #8C8C8C;
+  --bg-main: #F5F7FA;
+  --bg-card: #FFFFFF;
+  --border-color: #EEEEEE;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+  /* Element Plus 主题变量覆盖 */
+  --el-color-primary: #FF7A45;
+  --el-color-primary-light-3: #FF9966;
+  --el-color-primary-light-5: #FFB088;
+  --el-color-primary-light-7: #FFC7AA;
+  --el-color-primary-light-8: #FFD4BC;
+  --el-color-primary-light-9: #FFE8DE;
+  --el-color-primary-dark-2: #E86835;
+}
+
+/* Element Plus 按钮 */
+.el-button--primary {
+  --el-button-bg-color: var(--primary-color);
+  --el-button-border-color: var(--primary-color);
+  --el-button-hover-bg-color: var(--primary-hover);
+  --el-button-hover-border-color: var(--primary-hover);
+  --el-button-active-bg-color: var(--primary-active);
+  --el-button-active-border-color: var(--primary-active);
+}
+
+/* Element Plus 输入框聚焦 */
+.el-input__wrapper {
+  &:hover { box-shadow: 0 0 0 1px var(--el-color-primary-light-5) inset; }
+  &.is-focus { box-shadow: 0 0 0 1px var(--el-color-primary) inset; }
+}
+
+/* Element Plus 链接/文字按钮 */
+.el-button--primary.is-link,
+.el-link--primary { color: var(--primary-color) !important; }
+
+/* Element Plus 菜单 */
+.el-menu--horizontal > .el-menu-item.is-active {
+  border-bottom-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+/* Element Plus 分页 */
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--primary-color);
+}
+
+/* Element Plus 选择器/下拉 */
+.el-select .el-input.is-focus .el-input__wrapper,
+.el-select .el-input__wrapper.is-focus { box-shadow: 0 0 0 1px var(--el-color-primary) inset; }
+
+/* Element Plus 单选框/复选框 */
+.el-radio__input.is-checked .el-radio__inner,
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* Element Plus Message/Notification 弹窗（挂载到 body，需全局覆盖） */
+.el-message-box__header {
+  .el-message-box__title { color: var(--text-primary); }
+}
+.el-message--success .el-message__content { color: var(--success-color); }
+.el-message--error .el-message__content { color: var(--error-color); }
+.el-message--warning .el-message__content { color: var(--warning-color); }
+
+.page-container {
+  padding: 24px;
+  min-height: calc(100vh - 60px);
+}
+
+.card-box {
+  background: var(--bg-card);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+
+  /* 筛选表单项换行时的行间距：row-gap + margin-bottom 双保险 */
+  .el-form.el-form--inline {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 12px;
+    column-gap: 12px;
+  }
+  .el-form-item {
+    margin-bottom: 12px;
+    margin-right: 0;
+  }
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.toolbar-left {
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar-right {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination-box {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.stat-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+  }
+}
+
+.el-table {
+  --el-table-border-color: var(--border-color);
+  --el-table-header-bg-color: #FAFAFA;
+}
+
+.detail-form {
+  .el-form-item {
+    margin-bottom: 18px;
+  }
+}

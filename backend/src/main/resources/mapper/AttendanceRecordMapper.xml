@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dormitory.mapper.AttendanceRecordMapper">
+
+    <select id="selectRecordPage" resultType="com.dormitory.entity.AttendanceRecord">
+        SELECT ar.*, s.name as student_name, s.student_no, ap.point_name
+        FROM attendance_record ar
+        LEFT JOIN student s ON ar.student_id = s.id AND s.deleted = 0
+        LEFT JOIN attendance_point ap ON ar.point_id = ap.id AND ap.deleted = 0
+        WHERE 1 = 1
+        <if test="studentNo != null and studentNo != ''">
+            AND s.student_no LIKE CONCAT('%', #{studentNo}, '%')
+        </if>
+        <if test="studentName != null and studentName != ''">
+            AND s.name LIKE CONCAT('%', #{studentName}, '%')
+        </if>
+        <if test="pointId != null">
+            AND ar.point_id = #{pointId}
+        </if>
+        <if test="status != null">
+            AND ar.status = #{status}
+        </if>
+        <if test="startDate != null and startDate != ''">
+            AND ar.check_time >= #{startDate}
+        </if>
+        <if test="endDate != null and endDate != ''">
+            AND ar.check_time &lt;= #{endDate}
+        </if>
+        ORDER BY ar.check_time DESC
+    </select>
+</mapper>

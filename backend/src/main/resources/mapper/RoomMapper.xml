@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dormitory.mapper.RoomMapper">
+
+    <select id="selectRoomPage" resultType="com.dormitory.entity.Room">
+        SELECT r.*, b.building_name, b.campus_id, c.campus_name
+        FROM room r
+        LEFT JOIN building b ON r.building_id = b.id AND b.deleted = 0
+        LEFT JOIN campus c ON b.campus_id = c.id AND c.deleted = 0
+        WHERE r.deleted = 0
+        <if test="query.campusId != null">
+            AND b.campus_id = #{query.campusId}
+        </if>
+        <if test="query.buildingId != null">
+            AND r.building_id = #{query.buildingId}
+        </if>
+        <if test="query.floorNumber != null">
+            AND r.floor_number = #{query.floorNumber}
+        </if>
+        <if test="query.roomName != null and query.roomName != ''">
+            AND r.room_name LIKE CONCAT('%', #{query.roomName}, '%')
+        </if>
+        ORDER BY r.room_code
+    </select>
+
+    <select id="selectRoomDetail" resultType="com.dormitory.entity.Room">
+        SELECT r.*, b.building_name, b.campus_id, c.campus_name
+        FROM room r
+        LEFT JOIN building b ON r.building_id = b.id AND b.deleted = 0
+        LEFT JOIN campus c ON b.campus_id = c.id AND c.deleted = 0
+        WHERE r.id = #{id} AND r.deleted = 0
+    </select>
+
+    <select id="selectRoomForExport" resultType="com.dormitory.entity.Room">
+        SELECT r.*, b.building_name, b.campus_id, c.campus_name
+        FROM room r
+        LEFT JOIN building b ON r.building_id = b.id AND b.deleted = 0
+        LEFT JOIN campus c ON b.campus_id = c.id AND c.deleted = 0
+        WHERE r.deleted = 0
+        <if test="ids != null and ids.size() > 0">
+            AND r.id IN
+            <foreach collection="ids" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="ids == null or ids.size() == 0">
+            <if test="query != null and query.campusId != null">
+                AND b.campus_id = #{query.campusId}
+            </if>
+        </if>
+        ORDER BY r.room_code
+    </select>
+
+    <select id="selectAvailableRooms" resultType="com.dormitory.entity.Room">
+        SELECT r.*, b.building_name, b.campus_id, c.campus_name
+        FROM room r
+        LEFT JOIN building b ON r.building_id = b.id AND b.deleted = 0
+        LEFT JOIN campus c ON b.campus_id = c.id AND c.deleted = 0
+        WHERE r.deleted = 0
+        <if test="campusId != null">
+            AND b.campus_id = #{campusId}
+        </if>
+        <if test="roomType != null">
+            AND (r.room_type = #{roomType} OR r.room_type = 3)
+        </if>
+        AND (SELECT COUNT(*) FROM bed bd WHERE bd.room_id = r.id AND bd.status = 0 AND bd.deleted = 0) > 0
+        ORDER BY r.room_code
+    </select>
+</mapper>

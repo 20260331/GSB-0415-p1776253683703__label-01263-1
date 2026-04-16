@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dormitory.mapper.AttendancePointMapper">
+
+    <select id="selectPointPage" resultType="com.dormitory.entity.AttendancePoint">
+        SELECT ap.*, b.building_name, ar.rule_name
+        FROM attendance_point ap
+        LEFT JOIN building b ON ap.building_id = b.id AND b.deleted = 0
+        LEFT JOIN attendance_rule ar ON ap.rule_id = ar.id AND ar.deleted = 0
+        WHERE ap.deleted = 0
+        <if test="pointName != null and pointName != ''">
+            AND ap.point_name LIKE CONCAT('%', #{pointName}, '%')
+        </if>
+        <if test="buildingId != null">
+            AND ap.building_id = #{buildingId}
+        </if>
+        <if test="status != null">
+            AND ap.status = #{status}
+        </if>
+        ORDER BY ap.create_time DESC
+    </select>
+</mapper>
